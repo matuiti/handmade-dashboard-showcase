@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 見た目のトーン：「かわいらしく、明るい」（docs/design-direction.md・decisions/44・47）
+ * - brand：メインの色。ジャンルサンプル画像のピンク（#ff8fa3）を基準にしたパレット。
+ *   600は白文字とのコントラスト比4.5:1以上になるよう暗めにしている（ボタン・リンク用）
+ * - gray：Tailwind標準のグレーを、真っ黒を使わない暖かみのあるグレーに差し替える
+ *   （900でも#3a3232止まり）。既存のtext-gray-*等はそのまま新しいトーンで描画される
+ * - pastel-*：ジャンルサンプル画像の背景色。TOPのセクション背景などに使う
+ */
+@theme {
+  --color-brand-50: #fff3f6;
+  --color-brand-100: #ffe4eb;
+  --color-brand-200: #ffcdd8;
+  --color-brand-300: #ffb0c0;
+  --color-brand-400: #ff8fa3;
+  --color-brand-500: #e0607f;
+  --color-brand-600: #cc4468;
+  --color-brand-700: #b03656;
+  --color-brand-800: #8f2c47;
+  --color-brand-900: #6f2439;
+
+  /* ocean：サンプル画像のスカイブルー（#7ecbff）系。テキストリンク（編集・「〜を見る」）や
+     「進行中」など情報系に使い、メインのピンク・削除の赤と見分けやすくする */
+  --color-ocean-50: #eef7ff;
+  --color-ocean-100: #dbeeff;
+  --color-ocean-200: #b9dfff;
+  --color-ocean-300: #7ecbff;
+  --color-ocean-400: #56b2ef;
+  --color-ocean-500: #3b93d4;
+  --color-ocean-600: #2a74b0;
+  --color-ocean-700: #23639a;
+  --color-ocean-800: #1d527f;
+  --color-ocean-900: #184466;
+
+  /* leaf：サンプル画像のグリーン（#8fd694）系。「完了」など前向きな状態に使う */
+  --color-leaf-50: #f0faf0;
+  --color-leaf-100: #e3f4dd;
+  --color-leaf-200: #c6e9c1;
+  --color-leaf-300: #8fd694;
+  --color-leaf-400: #6cc073;
+  --color-leaf-500: #4ea35a;
+  --color-leaf-600: #2f7a3e;
+  --color-leaf-700: #286836;
+  --color-leaf-800: #22552d;
+  --color-leaf-900: #1c4526;
+
+  --color-gray-50: #fbf8f6;
+  --color-gray-100: #f5f0ed;
+  --color-gray-200: #ebe4e0;
+  --color-gray-300: #dad1cc;
+  --color-gray-400: #a99e99;
+  --color-gray-500: #857a76;
+  --color-gray-600: #6b615e;
+  --color-gray-700: #544b49;
+  --color-gray-800: #443c3b;
+  --color-gray-900: #3a3232;
+
+  --color-pastel-sky: #cfe8ff;
+  --color-pastel-peach: #fde9d9;
+  --color-pastel-mint: #e3f4dd;
+  --color-pastel-cream: #fff4c9;
+  --color-pastel-lavender: #efe4ff;
+  --color-pastel-pink: #ffe0e0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-zen-maru), var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #fffaf6;
+  --foreground: #3a3232;
+  --card: #ffffff;
+  --card-foreground: #3a3232;
+  --popover: #ffffff;
+  --popover-foreground: #3a3232;
+  --primary: #cc4468;
+  --primary-foreground: #ffffff;
+  --secondary: #fff3f6;
+  --secondary-foreground: #b03656;
+  --muted: #f5f0ed;
+  --muted-foreground: #857a76;
+  --accent: #ffe4eb;
+  --accent-foreground: #b03656;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ebe4e0;
+  --input: #ebe4e0;
+  --ring: #ff8fa3;
+  --chart-1: #ff8fa3;
+  --chart-2: #7ecbff;
+  --chart-3: #8fd694;
+  --chart-4: #ffd166;
+  --chart-5: #bdb2ff;
+  --radius: 0.75rem;
+  --sidebar: #fffaf6;
+  --sidebar-foreground: #3a3232;
+  --sidebar-primary: #cc4468;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffe4eb;
+  --sidebar-accent-foreground: #b03656;
+  --sidebar-border: #ebe4e0;
+  --sidebar-ring: #ff8fa3;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* サンプル画像の水玉模様を、ごく淡いピンクの水玉としてページ背景に散らす */
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-brand-200) 45%, transparent) 1.5px,
+      transparent 1.6px
+    );
+    background-size: 28px 28px;
+  }
+  /* 見出しだけ丸みのあるフォント（Zen Maru Gothic）にする。本文・数字・表は読みやすさ優先で従来のまま */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  html {
+    @apply font-sans;
+  }
+}
