@@ -47,12 +47,13 @@ flowchart LR
   I --- A
 ```
 
+- 図は公開しているコード（2026年10月初めの時点）の構成です。本番は2026年11月にNetlifyへ移しました（デモ版はVercelのままです）
 - データはGoogleスプレッドシートに置いています（サービスアカウント経由、サーバー側からのみ読み書き）。理由は [decisions/01](docs/decisions/01-why-google-sheets.md) にまとめています
 - スプレッドシートへのアクセスは `lib/data/` に集めています。画面からは直接触らせず、将来DBに移すときもこの層を差し替えるだけで済む形です（[decisions/03](docs/decisions/03-why-not-separate-api-yet.md)）
 
 ## 技術スタック
 
-Next.js（App Router） / TypeScript / Tailwind CSS v4 / shadcn/ui / Recharts / Auth.js v5（Google Provider） / Google Sheets API / Google Drive API / Vercel
+Next.js（App Router） / TypeScript / Tailwind CSS v4 / shadcn/ui / Recharts / Auth.js v5（Google Provider） / Google Sheets API / Google Drive API / Vercel（本番は2026年11月にNetlifyへ移行）
 
 ## ドキュメント
 
@@ -77,6 +78,7 @@ Next.js（App Router） / TypeScript / Tailwind CSS v4 / shadcn/ui / Recharts / 
 
 - `CLAUDE.md` と作業日誌（`docs/CONTEXT.md`）で、プロジェクトの前提・ルール・現在地をAIと共有する（作業日誌は公開版には含めていません）
 - 変更はすべてfeatureブランチとプルリクエストを経由させる
+- 大きな変更は「1ステップ＝1セッション＝1PR」に分け、1回の作業で1つの手順だけを進める
 - 画面の変更は、Playwrightでブラウザを操作して実際の表示を確認する。そのために開発環境限定のログインバイパスを用意した（[decisions/17](docs/decisions/17-dev-only-login-bypass-for-automated-verification.md)）
 
 ## ローカルで動かす
