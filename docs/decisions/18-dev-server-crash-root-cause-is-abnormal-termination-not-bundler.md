@@ -13,7 +13,7 @@ status: 決定・実施済み（2026/08/07）
 ## 決定
 
 - バンドラーはWebpackのまま維持する（Turbopackへの再切り替えは行わない）。[decisions/15](./15-switch-dev-server-from-turbopack-to-webpack.md)の設定は変更しない。
-- 根本対策として、devサーバーの異常終了を避ける運用を徹底する：
+- 根本対策として、devサーバーの異常終了を避けるため、次の運用を守る：
   - 新規に`npm run dev`を起動する前に、必ず既存プロセスの有無を確認する（メモリ`avoid_duplicate_dev_server`を参照）
   - 動作確認後はプロセスを正常終了させ、放置・重複起動しない
   - 症状（Jest workerエラー、APIがJSONの代わりにHTMLエラーを返す）が出た場合は、まず`.next`のサイズを確認し、肥大化していれば「プロセスkill→`.next`削除→再起動」で復旧する
